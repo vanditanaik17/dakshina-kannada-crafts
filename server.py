@@ -400,7 +400,7 @@ class CraftsHandler(BaseHTTPRequestHandler):
         if featured_bags in ("1", "true"):
             sql += " AND p.category = 'Handmade Bags'"
 
-        order_map = {
+order_map = {
             "price_asc": "p.price ASC, p.id DESC",
             "price_desc": "p.price DESC, p.id DESC",
             "popular": "p.is_featured_bag DESC, p.id ASC",

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karavali Karigari — Dakshina Kannada Handmade Crafts</title>
+  <meta name="description" content="Authentic 100% handmade crafts, bags, baskets, pottery, jewellery, and woodcraft directly from local artisans across Dakshina Kannada, Karnataka." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <!-- Top Cultural Announcement Strip -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span>100% Handmade in Dakshina Kannada, Karnataka</span>
+      <span class="dot">•</span>
+      <span>Direct from Village Artisans • Zero Factory-Made Goods</span>
+      <span class="dot hide-mobile">•</span>
+      <span class="hide-mobile">Mangaluru • Bantwal • Moodabidri • Puttur • Sullia • Kinnigoli</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Karavali Karigari Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+            <rect x="2" y="2" width="36" height="36" rx="8" fill="#8B261D" stroke="#D99B26" stroke-width="2"/>
+            <path d="M20 7 L31 20 L20 33 L9 20 Z" stroke="#FAF5EB" stroke-width="1.8" fill="none"/>
+            <circle cx="20" cy="20" r="4.5" fill="#D99B26"/>
+            <path d="M20 11 L20 14 M20 26 L20 29 M11 20 L14 20 M26 20 L29 20" stroke="#FAF5EB" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Karavali Karigari</strong>
+          <small>Dakshina Kannada Crafts</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#bags">Handmade Bags</a>
+        <a href="#catalog">All Crafts</a>
+        <a href="#artisans">Local Artisans</a>
+        <a href="#sell">Sell Crafts</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="openOrdersBtn" title="Demo Orders">
+          <span class="btn-label-desktop">Orders</span>
+          <span class="badge-pill" id="ordersCountBadge">0</span>
+        </button>
+        <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Open shopping cart">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 6h15l-1.5 9h-12z"/>
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+            <path d="M6 6L4.5 3H2"/>
+          </svg>
+          <span class="btn-label-desktop">Cart</span>
+          <span class="cart-count" id="cartCountBadge">0</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="kasuti-border" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="origin-pill">
+            <span class="pill-dot"></span>
+            Authentic Tulunadu &amp; Karavali Heritage
+          </div>
+          <h1>Handcrafted in the Villages of <em>Dakshina Kannada</em></h1>
+          <p class="hero-subtitle">
+            Discover heirloom handmade bags, Koraga cane baskets, Bantwal terracotta pottery,
+            temple jewellery, and Yakshagana woodcraft—created strictly by local village artisans.
+            No factories, no middlemen.
+          </p>
+
+          <form class="hero-search" id="heroSearchForm" role="search">
+            <input
+              type="search"
+              id="heroSearchInput"
+              placeholder="Search handmade bags, pottery, Bantwal, Shanta Koraga..."
+              aria-label="Search handmade crafts"
+            />
+            <button type="submit" class="btn btn-primary">Search Crafts</button>
+          </form>
+
+          <div class="hero-cta-row">
+            <a href="#bags" class="btn btn-secondary">Explore Handmade Bags</a>
+            <a href="#sell" class="btn btn-outline">Artisan Registration</a>
+          </div>
+
+          <div class="hero-stats" id="heroStats">
+            <div class="stat-item">
+              <strong id="statArtisans">6</strong>
+              <span>Verified DK Artisans</span>
+            </div>
+            <div class="stat-item">
+              <strong id="statVillages">6</strong>
+              <span>Craft Villages</span>
+            </div>
+            <div class="stat-item">
+              <strong id="statProducts">14</strong>
+              <span>100% Handmade Items</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img src="/static/images/hero.jpg" alt="Authentic handmade crafts of Dakshina Kannada including woven baskets, terracotta pottery, and handloom bags" />
+            <div class="hero-floating-card">
+              <span class="badge-authentic">100% Handmade Guarantee</span>
+              <p>Every item includes verified artisan name &amp; Dakshina Kannada village origin.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 1: Dedicated Handmade Bags Showcase -->
+    <section class="section bags-section" id="bags">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Signature Karavali Collection</span>
+            <h2>Handmade Bags of Dakshina Kannada</h2>
+            <p class="section-desc">
+              Hand-braided Koraga palm-leaf totes, Moodabidri handloom cotton-jute slings, and
+              Sullia banana-fiber carryalls—crafted sustainably without plastics or factory machines.
+            </p>
+          </div>
+          <button type="button" class="btn btn-outline" id="viewAllBagsBtn">Filter All Bags in Catalog</button>
+        </div>
+        <div class="product-grid bags-grid" id="featuredBagsGrid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 3 & 4: Product Categories + Search & Full Marketplace Catalog -->
+    <section class="section catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Browse Authentic Village Crafts</span>
+            <h2>Dakshina Kannada Craft Catalog</h2>
+            <p class="section-desc">
+              Strictly curated handmade creations across six traditional categories. Search by craft, material, artisan, or village.
+            </p>
+          </div>
+        </div>
+
+        <!-- Category Pills -->
+        <div class="category-bar" id="categoryBar" role="tablist" aria-label="Product Categories">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Search & Filter Toolbar -->
+        <div class="filter-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input
+              type="search"
+              id="catalogSearchInput"
+              placeholder="Search products, materials, artisan name, or village..."
+              aria-label="Search catalog"
+            />
+          </div>
+          <select id="villageFilter" aria-label="Filter by Dakshina Kannada village">
+            <option value="">All DK Villages</option>
+          </select>
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="popular">Sort: Featured First</option>
+            <option value="newest">Sort: Newly Added</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+          </select>
+          <button type="button" class="btn btn-ghost" id="resetFiltersBtn">Reset</button>
+        </div>
+
+        <div class="active-filter-banner hidden" id="activeFilterBanner">
+          <span id="activeFilterText"></span>
+          <button type="button" id="clearArtisanFilterBtn">Clear Filter</button>
+        </div>
+
+        <div class="catalog-meta">
+          <span id="catalogCountText">Loading handmade crafts...</span>
+          <span class="no-factory-tag">Zero Factory-Made Goods</span>
+        </div>
+
+        <div class="product-grid" id="catalogGrid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 2: Local Artisans & Villages -->
+    <section class="section artisans-section" id="artisans">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Meet the Makers</span>
+            <h2>Local Artisans &amp; Their Villages</h2>
+            <p class="section-desc">
+              Every purchase directly supports skilled craftspeople across the taluks and villages of Dakshina Kannada.
+            </p>
+          </div>
+          <div class="taluk-filter-wrap">
+            <label for="artisanTalukFilter" class="sr-only">Filter artisans by Taluk</label>
+            <select id="artisanTalukFilter">
+              <option value="All">All Dakshina Kannada Taluks</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="artisans-grid" id="artisansGrid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 8: Seller Registration & Product Upload -->
+    <section class="section sell-section" id="sell">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Zero Commission • Direct Artisan Onboarding</span>
+            <h2>Artisan Seller Registration &amp; Craft Upload</h2>
+            <p class="section-desc">
+              Are you a local artisan in Dakshina Kannada? Register your village workshop and upload your handmade crafts directly—no Shopify, no paid fees.
+            </p>
+          </div>
+        </div>
+
+        <div class="sell-tabs" role="tablist">
+          <button type="button" class="sell-tab active" data-tab="uploadProductPane" id="tabUploadProduct">
+            1. Upload Handmade Product
+          </button>
+          <button type="button" class="sell-tab" data-tab="registerArtisanPane" id="tabRegisterArtisan">
+            2. Register New Artisan Profile
+          </button>
+        </div>
+
+        <div class="sell-card">
+          <!-- Pane 1: Upload Product -->
+          <form id="uploadProductForm" class="sell-form active" data-pane="uploadProductPane">
+            <div class="form-banner">
+              <strong>Strict Handmade Policy:</strong> Only 100% handmade crafts produced in Dakshina Kannada district may be listed. Factory-made or resold goods are not permitted.
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="prodArtisanSelect">Select Registered DK Artisan *</label>
+                <select id="prodArtisanSelect" name="artisan_id" required></select>
+                <small class="help-text">New seller? Switch to "Register New Artisan Profile" first.</small>
+              </div>
+              <div class="form-group">
+                <label for="prodCategorySelect">Craft Category *</label>
+                <select id="prodCategorySelect" name="category" required>
+                  <option value="Handmade Bags">Handmade Bags</option>
+                  <option value="Baskets">Baskets</option>
+                  <option value="Pottery">Pottery</option>
+                  <option value="Jewellery">Jewellery</option>
+                  <option value="Wooden Crafts">Wooden Crafts</option>
+                  <option value="Traditional Handicrafts">Traditional Handicrafts</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="prodTitle">Product Name *</label>
+                <input type="text" id="prodTitle" name="title" placeholder="e.g., Bantwal Hand-Braided Palm Sling Bag" required />
+              </div>
+              <div class="form-group">
+                <label for="prodPrice">Price (₹ INR) *</label>
+                <input type="number" id="prodPrice" name="price" min="20" max="200000" placeholder="e.g., 950" required />
+              </div>
+              <div class="form-group">
+                <label for="prodMaterials">Natural / Traditional Materials *</label>
+                <input type="text" id="prodMaterials" name="materials" placeholder="e.g., Sun-cured palm leaf, cane, cotton thread" required />
+              </div>
+              <div class="form-group">
+                <label for="prodDimensions">Dimensions / Size</label>
+                <input type="text" id="prodDimensions" name="dimensions" placeholder="e.g., 32 cm x 28 cm x 10 cm" />
+              </div>
+              <div class="form-group">
+                <label for="prodStock">Available Handmade Pieces</label>
+                <input type="number" id="prodStock" name="stock" min="1" max="100" value="5" />
+              </div>
+              <div class="form-group">
+                <label for="prodImageFile">Product Photo (JPG / PNG / WEBP)</label>
+                <input type="file" id="prodImageFile" name="image" accept="image/*" />
+                <div class="image-preview-wrap hidden" id="prodImagePreviewWrap">
+                  <img id="prodImagePreview" alt="Product upload preview" />
+                </div>
+              </div>
+              <div class="form-group full-width">
+                <label for="prodDescription">Craft Description &amp; Making Story *</label>
+                <textarea id="prodDescription" name="description" rows="3" placeholder="Describe how this piece is handcrafted, its traditional technique, and care instructions..." required></textarea>
+              </div>
+              <div class="form-group full-width">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="prodHandmadePledge" name="handmade_pledge" value="true" required />
+                  <span>I attest that this product is <strong>100% handmade in Dakshina Kannada</strong> by a local artisan and is NOT factory-made or mass-produced.</span>
+                </label>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="publishProductBtn">Publish Handmade Product</button>
+              <span class="form-status" id="uploadProductStatus"></span>
+            </div>
+          </form>
+
+          <!-- Pane 2: Register Artisan -->
+          <form id="registerArtisanForm" class="sell-form" data-pane="registerArtisanPane">
+            <div class="form-banner">
+              <strong>Open to Dakshina Kannada Artisans Only:</strong> Register your village workshop across Mangaluru, Bantwal, Puttur, Belthangady, Sullia, Moodabidri, Mulki, Ullal, or Kadaba.
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="artName">Artisan / Self-Help Group Name *</label>
+                <input type="text" id="artName" name="name" placeholder="e.g., Kavitha Hegde" required />
+              </div>
+              <div class="form-group">
+                <label for="artVillage">Village / Town *</label>
+                <input type="text" id="artVillage" name="village" placeholder="e.g., Kateel / Vitla / Bajpe" required />
+              </div>
+              <div class="form-group">
+                <label for="artTaluk">Dakshina Kannada Taluk *</label>
+                <select id="artTaluk" name="taluk" required></select>
+              </div>
+              <div class="form-group">
+                <label for="artCraft">Craft Specialty *</label>
+                <input type="text" id="artCraft" name="craft_specialty" placeholder="e.g., Handloom Bags &amp; Kasuti Embroidery" required />
+              </div>
+              <div class="form-group">
+                <label for="artYears">Years of Craft Experience</label>
+                <input type="number" id="artYears" name="years_experience" min="1" max="80" value="8" />
+              </div>
+              <div class="form-group">
+                <label for="artPhone">Phone / WhatsApp Number *</label>
+                <input type="tel" id="artPhone" name="phone" placeholder="+91 98XXX XXXXX" required />
+              </div>
+              <div class="form-group">
+                <label for="artAvatarFile">Artisan / Workshop Photo (Optional)</label>
+                <input type="file" id="artAvatarFile" name="avatar" accept="image/*" />
+              </div>
+              <div class="form-group full-width">
+                <label for="artBio">Artisan Story &amp; Craft Heritage *</label>
+                <textarea id="artBio" name="bio" rows="3" placeholder="Tell buyers about your village tradition, materials you gather, and how your family crafts each piece..." required></textarea>
+              </div>
+              <div class="form-group full-width">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="artResidentConfirm" name="dk_resident_confirm" value="true" required />
+                  <span>I confirm that my workshop is located in <strong>Dakshina Kannada district, Karnataka</strong> and I create handmade crafts only.</span>
+                </label>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="registerArtisanBtn">Register Artisan Profile</button>
+              <span class="form-status" id="registerArtisanStatus"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 9: About Us -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <span class="section-eyebrow">Our Mission in Tulunadu</span>
+          <h2>Preserving Dakshina Kannada’s Living Craft Traditions</h2>
+          <p>
+            <strong>Karavali Karigari</strong> was created exclusively for the rural artisans of
+            <strong>Dakshina Kannada</strong>. Across villages from Kinnigoli and Moodabidri to
+            Bantwal, Venur, Puttur, and Sullia, generations of craftspeople shape palm leaves,
+            riverbed red clay, handloom yarn, jackwood, and coconut shells into enduring works of utility and beauty.
+          </p>
+          <p>
+            Unlike large commercial aggregators, we never charge listing fees, never use third-party paid platforms,
+            and strictly prohibit factory-made or machine-replicated merchandise. Every rupee goes directly to
+            strengthening village livelihoods and keeping coastal Karnataka’s endangered crafts alive.
+          </p>
+          <div class="about-pillars">
+            <div class="pillar">
+              <strong>100% Village-Verified</strong>
+              <span>Every seller is tied to a real village &amp; taluk in Dakshina Kannada.</span>
+            </div>
+            <div class="pillar">
+              <strong>Zero Mass Production</strong>
+              <span>Natural variations in weave, clay, and wood prove authentic handwork.</span>
+            </div>
+            <div class="pillar">
+              <strong>Artisan-First Platform</strong>
+              <span>Open, self-hosted marketplace with direct seller onboarding.</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual-card">
+          <div class="motif-card">
+            <h3>Craft Heritage Map</h3>
+            <ul class="heritage-list">
+              <li><strong>Kinnigoli &amp; Mulki:</strong> Koraga palm-leaf &amp; cane basketry &amp; woven tote bags</li>
+              <li><strong>Moodabidri:</strong> Handloom cotton-jute bags &amp; Kasuti stitched khadi</li>
+              <li><strong>Bantwal:</strong> Netravati red terracotta matkas &amp; hand-pinched clay deepas</li>
+              <li><strong>Venur &amp; Belthangady:</strong> Jackwood Yakshagana masks &amp; temple carvings</li>
+              <li><strong>Puttur:</strong> Hand-painted terracotta &amp; brass bead jewellery</li>
+              <li><strong>Sullia:</strong> Banana-fiber carryalls, coconut-shell lamps &amp; areca crafts</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 10: Contact Us -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="section-eyebrow">Reach the Craft Collective</span>
+          <h2>Contact Us</h2>
+          <p>
+            Have questions about custom handmade orders, bulk gifting for Mangaluru events,
+            or onboarding your village self-help group? Reach out directly.
+          </p>
+          <div class="contact-cards">
+            <div class="contact-item">
+              <strong>Dakshina Kannada Artisan Hub</strong>
+              <span>Near Car Street, Hampankatta, Mangaluru, Dakshina Kannada, Karnataka — 575001</span>
+            </div>
+            <div class="contact-item">
+              <strong>Phone &amp; Artisan Helpline</strong>
+              <span>+91 824 242 5810 • +91 94482 11204 (Mon–Sat, 9:30 AM – 6:30 PM IST)</span>
+            </div>
+            <div class="contact-item">
+              <strong>Email</strong>
+              <span>namaskara@karavalikarigari.in</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <h3>Send a Message</h3>
+          <div class="form-group">
+            <label for="contactName">Your Name *</label>
+            <input type="text" id="contactName" required placeholder="Enter your full name" />
+          </div>
+          <div class="form-group">
+            <label for="contactEmailOrPhone">Email or Phone Number *</label>
+            <input type="text" id="contactEmailOrPhone" required placeholder="Email or 10-digit mobile" />
+          </div>
+          <div class="form-group">
+            <label for="contactSubject">Topic</label>
+            <select id="contactSubject">
+              <option value="Product Inquiry">Handmade Product Inquiry</option>
+              <option value="Artisan Onboarding">Artisan / Village SHG Onboarding</option>
+              <option value="Custom Craft Order">Custom Craft Order</option>
+              <option value="Feedback">Feedback &amp; Support</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Message *</label>
+            <textarea id="contactMessage" rows="3" required placeholder="How can our Dakshina Kannada craft team help you?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="form-status" id="contactStatus"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="kasuti-border" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <div>
+        <strong>Karavali Karigari — Dakshina Kannada Crafts</strong>
+        <p>Empowering local artisans across Bantwal, Belthangady, Kadaba, Mangaluru, Moodabidri, Mulki, Puttur, Sullia, and Ullal.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#bags">Handmade Bags</a>
+        <a href="#catalog">Catalog</a>
+        <a href="#artisans">Artisans</a>
+        <a href="#sell">Sell Crafts</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Feature 5: Product Details Modal -->
+  <div class="modal-backdrop hidden" id="productModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="Close product details">&times;</button>
+      <div class="product-detail-layout" id="productModalContent">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature 6: Slide-Over Shopping Cart Drawer -->
+  <div class="drawer-backdrop hidden" id="cartDrawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <div>
+        <h3>Your Craft Cart</h3>
+        <small>100% Handmade in Dakshina Kannada</small>
+      </div>
+      <button type="button" class="modal-close" id="closeCartBtn" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItemsContainer">
+      <!-- Populated dynamically -->
+    </div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">₹0</strong>
+      </div>
+      <p class="cart-note">Direct village artisan payout. Demo checkout does not charge real money.</p>
+      <button type="button" class="btn btn-primary btn-block" id="proceedCheckoutBtn">Proceed to Demo Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Feature 7: Demo Checkout ("Buy Now") Modal -->
+  <div class="modal-backdrop hidden" id="checkoutModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-dialog modal-md">
+      <button type="button" class="modal-close" id="closeCheckoutModal" aria-label="Close checkout">&times;</button>
+      <div id="checkoutModalBody">
+        <div class="demo-checkout-banner">
+          <strong>Demo Checkout Mode</strong> — No real payment gateway or charge is used.
+        </div>
+        <h2 id="checkoutModalTitle">Complete Demo Order</h2>
+        <div class="checkout-items-summary" id="checkoutItemsSummary"></div>
+        <form id="checkoutForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="custName">Full Name *</label>
+              <input type="text" id="custName" required placeholder="e.g., Ananya Rao" />
+            </div>
+            <div class="form-group">
+              <label for="custPhone">Mobile Number *</label>
+              <input type="tel" id="custPhone" required placeholder="+91 98XXX XXXXX" />
+            </div>
+            <div class="form-group full-width">
+              <label for="custAddress">Delivery Address *</label>
+              <input type="text" id="custAddress" required placeholder="House/Flat, Street, Locality" />
+            </div>
+            <div class="form-group">
+              <label for="custCityPin">City &amp; PIN Code *</label>
+              <input type="text" id="custCityPin" required placeholder="e.g., Mangaluru - 575001" />
+            </div>
+            <div class="form-group">
+              <label for="custPaymentMethod">Demo Payment Option</label>
+              <select id="custPaymentMethod">
+                <option value="Demo UPI (Simulated)">Demo UPI (Simulated — ₹0 Real Charge)</option>
+                <option value="Demo Cash on Delivery">Demo Cash on Delivery</option>
+                <option value="Demo Card (Simulated)">Demo Card (Simulated)</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label for="custNotes">Delivery Note for Artisan (Optional)</label>
+              <input type="text" id="custNotes" placeholder="Gift wrap or delivery preference" />
+            </div>
+          </div>
+          <div class="checkout-total-bar">
+            <span>Order Total:</span>
+            <strong id="checkoutTotalAmount">₹0</strong>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="placeDemoOrderBtn">Confirm Demo Order</button>
+          <p class="form-status" id="checkoutStatus"></p>
+        </form>
+      </div>
+
+      <!-- Receipt View -->
+      <div id="checkoutReceiptBody" class="hidden">
+        <!-- Populated dynamically after order -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders History Modal -->
+  <div class="modal-backdrop hidden" id="ordersModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-md">
+      <button type="button" class="modal-close" id="closeOrdersModal" aria-label="Close orders">&times;</button>
+      <h2>Your Demo Orders</h2>
+      <p class="section-desc">Orders placed in this browser session (persisted in SQLite).</p>
+      <div id="ordersHistoryList" class="orders-history-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

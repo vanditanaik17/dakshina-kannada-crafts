@@ -1,0 +1,2 @@
+# Karavali Karigari uses Python's standard library (http.server, sqlite3, email.parser, pathlib).
+# No external PyPI packages are required at runtime.

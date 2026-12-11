@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+crafts.db
+crafts.db-journal
+static/uploads/*
+!static/uploads/.gitkeep

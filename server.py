@@ -24,7 +24,7 @@ from database import (
 )
 
 BASE_DIR = Path(__file__).resolve().parent
-STATIC_DIR = BASE_DIR / "static"
+STATIC_DIR = BASE_DIR 
 UPLOADS_DIR = STATIC_DIR / "uploads"
 MAX_UPLOAD_BYTES = 8 * 1024 * 1024  # 8 MB
 ALLOWED_IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}

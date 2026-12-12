@@ -44,6 +44,24 @@ def get_connection() -> sqlite3.Connection:
     return conn
 
 
+def _repair_legacy_image_paths(conn: sqlite3.Connection) -> None:
+    """Convert any existing /static/images/... paths in SQLite to root /... paths."""
+    conn.execute(
+        """
+        UPDATE products
+        SET image_url = '/' || substr(image_url, length('/static/images/') + 1)
+        WHERE image_url LIKE '/static/images/%'
+        """
+    )
+    conn.execute(
+        """
+        UPDATE artisans
+        SET avatar_url = '/' || substr(avatar_url, length('/static/images/') + 1)
+        WHERE avatar_url LIKE '/static/images/%'
+        """
+    )
+
+
 def init_db() -> None:
     """Create tables if missing and seed initial artisans & crafts on first run."""
     conn = get_connection()
@@ -129,6 +147,8 @@ def init_db() -> None:
         existing = conn.execute("SELECT COUNT(*) FROM artisans").fetchone()[0]
         if existing == 0:
             _seed_data(conn)
+        else:
+            _repair_legacy_image_paths(conn)
         conn.commit()
     finally:
         conn.close()
@@ -145,7 +165,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             24,
             "+91 94482 11204",
             "Third-generation Koraga weaver from Kinnigoli crafting sturdy reed baskets and eco-friendly palm-leaf bags using forest cane harvested sustainably in Dakshina Kannada.",
-            "/static/images/baskets.jpg",
+            "/baskets.jpg",
             1,
             now,
         ),
@@ -157,7 +177,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             14,
             "+91 98451 67320",
             "Handloom bag maker in Moodabidri weaving coastal khadi cotton, natural jute, and traditional Kasuti geometric motifs into durable everyday bags.",
-            "/static/images/bag-handloom.jpg",
+            "/bag-handloom.jpg",
             1,
             now,
         ),
@@ -169,7 +189,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             18,
             "+91 94490 38411",
             "Potter from the Netravati riverbank in Bantwal shaping mineral-rich coastal clay on a traditional kick-wheel and firing pots in wood kilns.",
-            "/static/images/pottery.jpg",
+            "/pottery.jpg",
             1,
             now,
         ),
@@ -181,7 +201,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             12,
             "+91 97412 55890",
             "Jewellery artisan from Puttur hand-sculpting lightweight terracotta pendants, hand-painting them with natural mineral pigments, and pairing them with antique brass beads.",
-            "/static/images/jewellery.jpg",
+            "/jewellery.jpg",
             1,
             now,
         ),
@@ -193,7 +213,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             28,
             "+91 94801 72930",
             "Master woodcarver from Venur sculpting Yakshagana masks, temple motifs, and coastal wildlife figures from seasoned local jackwood using hand chisels.",
-            "/static/images/woodcraft.jpg",
+            "/woodcraft.jpg",
             1,
             now,
         ),
@@ -205,7 +225,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             16,
             "+91 99018 44125",
             "Rural craft innovator in Sullia transforming fallen arecanut sheaths, coconut shells, and banana stem fiber into warm home lamps, carryalls, and festive toranas.",
-            "/static/images/handicraft.jpg",
+            "/handicraft.jpg",
             1,
             now,
         ),
@@ -232,7 +252,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             "Hand-braided from sun-cured coastal palm leaf and split cane by Koraga artisans in Kinnigoli. Finished with soft hand-twisted cotton handles and an unbleached cotton inner lining.",
             "Sun-cured wild palm leaf, split cane, organic cotton handles",
             "38 cm x 32 cm x 14 cm",
-            "/static/images/bag-woven.jpg",
+            "/bag-woven.jpg",
             aid["Shanta Koraga"],
             6,
             1,
@@ -246,7 +266,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             "Woven on a wooden pit loom in Moodabidri using natural jute and deep kumkum-dyed cotton yarn. Features a hand-braided shoulder strap, inner pocket, and brass-accented tassel closure.",
             "Handloom cotton, natural jute, antique brass tassel",
             "26 cm x 22 cm x 8 cm",
-            "/static/images/bag-handloom.jpg",
+            "/bag-handloom.jpg",
             aid["Meenakshi Acharya"],
             9,
             1,
@@ -260,7 +280,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             "Crafted in Sullia from extracted banana-stem fibers spun into thick twine and reinforced with flexible cane ribs. Breathable, sturdy, and zero plastic—ideal for daily markets or coastal travel.",
             "Spun banana-stem fiber, seasoned cane rim, cotton tape",
             "36 cm x 30 cm x 15 cm",
-            "/static/images/bag-woven.jpg",
+            "/bag-woven.jpg",
             aid["Devappa Gowda"],
             5,
             1,
@@ -274,7 +294,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             "Heavy-weave unbleached khadi canvas bag embellished with hand-embroidered Karnataka Kasuti temple-border geometric stitches in vermilion and mustard cotton threads.",
             "Unbleached khadi cotton, hand-dyed embroidery thread",
             "35 cm x 38 cm x 10 cm",
-            "/static/images/bag-handloom.jpg",
+            "/bag-handloom.jpg",
             aid["Meenakshi Acharya"],
             7,
             1,
@@ -288,7 +308,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             "Nesting pair of handwoven utility baskets shaped from tender Western Ghats bamboo strips and bound with cane fiber. Built to last decades in coastal humidity.",
             "Split bamboo, wild cane binding",
             "Large: 32 cm dia, Medium: 24 cm dia",
-            "/static/images/baskets.jpg",
+            "/baskets.jpg",
             aid["Shanta Koraga"],
             4,
             0,
@@ -302,7 +322,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             "Open-weave shallow basket traditionally used across Tulunadu homes for drying spices, arranging festive fruits, and storing fresh produce.",
             "Seasoned bamboo strips, natural cane rim",
             "34 cm diameter x 11 cm height",
-            "/static/images/baskets.jpg",
+            "/baskets.jpg",
             aid["Shanta Koraga"],
             8,
             0,
@@ -316,7 +336,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             "Wheel-thrown from Netravati riverside red clay and hand-incised with traditional Tulunadu wave bands. Naturally cools drinking water without any chemical glaze.",
             "Natural coastal red terracotta clay",
             "30 cm height, 6 Litre capacity",
-            "/static/images/pottery.jpg",
+            "/pottery.jpg",
             aid["Ramesh Kulal"],
             5,
             0,
@@ -330,7 +350,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             "Set of six traditional carved terracotta oil lamps fired in a slow wood kiln in Bantwal, crafted for Karthika Deepotsava and daily porch lighting.",
             "Wood-fired red clay, natural mineral slip",
             "8 cm diameter each",
-            "/static/images/pottery.jpg",
+            "/pottery.jpg",
             aid["Ramesh Kulal"],
             14,
             0,
@@ -344,7 +364,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             "Hand-moulded clay lotus pendant baked and painted in warm vermilion and turmeric tones, strung with braided cotton cord and antique brass beads, with matching jhumkas.",
             "Baked terracotta clay, mineral pigments, brass beads, cotton cord",
             "Adjustable 46 cm chain + 4 cm earrings",
-            "/static/images/jewellery.jpg",
+            "/jewellery.jpg",
             aid["Lakshmi Bhat"],
             6,
             0,
@@ -358,7 +378,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             "Feather-light hand-turned areca wood bells capped with antique brass domes and crimson seed-bead drops, made in Puttur.",
             "Areca palm wood, brass findings, glass seed beads",
             "5.5 cm drop length",
-            "/static/images/jewellery.jpg",
+            "/jewellery.jpg",
             aid["Lakshmi Bhat"],
             10,
             0,
@@ -372,7 +392,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             "Chiseled from a single block of seasoned local jackwood by master carver Narayana Poojary, depicting the expressive crown and face of Yakshagana theatre.",
             "Seasoned Dakshina Kannada jackwood, natural lacquer & mineral colour",
             "28 cm x 20 cm x 9 cm",
-            "/static/images/woodcraft.jpg",
+            "/woodcraft.jpg",
             aid["Narayana Poojary"],
             3,
             0,
@@ -386,7 +406,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             "Hand-sculpted ceremonial elephant figurine sanded smooth with beeswax and natural oil polish, celebrating coastal temple woodcraft heritage.",
             "Seasoned jackwood, natural beeswax finish",
             "18 cm x 14 cm x 9 cm",
-            "/static/images/woodcraft.jpg",
+            "/woodcraft.jpg",
             aid["Narayana Poojary"],
             4,
             0,
@@ -400,7 +420,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             "Upcycled mature coconut shell hand-drilled with star constellations and polished with coconut oil. Projects warm ambient patterns across walls when lit with a warm LED or diya.",
             "Mature coconut shell, coir hanging cord, brass ring",
             "14 cm diameter",
-            "/static/images/handicraft.jpg",
+            "/handicraft.jpg",
             aid["Devappa Gowda"],
             7,
             0,
@@ -414,7 +434,7 @@ def _seed_data(conn: sqlite3.Connection) -> None:
             "Hand-stitched festive doorway torana fashioned from pressed arecanut leaf sheaths and woven palm-leaf medallions, bringing natural coastal warmth to home entrances.",
             "Pressed arecanut sheath, cured palm leaf, cotton twine",
             "95 cm length",
-            "/static/images/handicraft.jpg",
+            "/handicraft.jpg",
             aid["Devappa Gowda"],
             6,
             0,

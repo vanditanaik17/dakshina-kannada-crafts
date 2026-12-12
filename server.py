@@ -1,13 +1,13 @@
 from __future__ import annotations
 
-import cgi
-import io
 import json
 import mimetypes
 import os
 import re
 import sqlite3
 import uuid
+from email.parser import BytesParser
+from email.policy import default as email_default_policy
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
@@ -45,10 +45,6 @@ def _normalize_asset_url(url: str | None, fallback: str = "/handicraft.jpg") -> 
     if not val.startswith("/"):
         return "/" + val
     return val
-
-
-def _row_to_dict(row: sqlite3.Row | None) -> dict:
-    return dict(row) if row is not None else {}
 
 
 def _get_cart_summary(conn: sqlite3.Connection, session_id: str) -> dict:
@@ -128,23 +124,31 @@ class CraftStoreHandler(BaseHTTPRequestHandler):
         content_type = self.headers.get("Content-Type", "")
         length = int(self.headers.get("Content-Length", "0") or "0")
         body = self.rfile.read(length) if length > 0 else b""
-        environ = {
-            "REQUEST_METHOD": self.command,
-            "CONTENT_TYPE": content_type,
-            "CONTENT_LENGTH": str(len(body)),
-        }
-        fs = cgi.FieldStorage(fp=io.BytesIO(body), headers=self.headers, environ=environ, keep_blank_values=True)
         fields: dict[str, str] = {}
         files: dict[str, tuple[str, bytes]] = {}
-        if fs.list:
-            for item in fs.list:
-                if not item.name:
+
+        if not content_type or not body:
+            return fields, files
+
+        header_blob = f"Content-Type: {content_type}\r\nMIME-Version: 1.0\r\n\r\n".encode("utf-8")
+        msg = BytesParser(policy=email_default_policy).parsebytes(header_blob + body)
+
+        if msg.is_multipart():
+            for part in msg.iter_parts():
+                disposition = part.get_content_disposition()
+                if disposition != "form-data":
                     continue
-                if item.filename:
-                    data = item.file.read() if item.file else b""
-                    files[item.name] = (item.filename, data)
+                name = part.get_param("name", header="content-disposition")
+                if not name:
+                    continue
+                filename = part.get_filename()
+                payload = part.get_payload(decode=True) or b""
+                if filename:
+                    files[str(name)] = (str(filename), payload)
                 else:
-                    fields[item.name] = item.value if isinstance(item.value, str) else ""
+                    charset = part.get_content_charset() or "utf-8"
+                    fields[str(name)] = payload.decode(charset, errors="replace")
+
         return fields, files
 
     def _save_upload(self, filename: str, data: bytes, prefix: str) -> str | None:
